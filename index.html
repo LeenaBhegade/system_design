@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Design Preparation</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 2rem; line-height: 1.6; color: #24292e; }
+    a { color: #0366d6; }
+    h1, h2 { border-bottom: 1px solid #eaecef; padding-bottom: .3em; }
+    ul.task-list { list-style: none; padding-left: 0; }
+    ul.task-list li { padding: .25em 0; }
+    ul.task-list input[type="checkbox"] { margin-right: .5em; }
+    li { cursor: default; padding: .15em 0; }
+  </style>
+</head>
+<body>
+
+<h1>System Design Preparation</h1>
+<p>How to prepare for and answer system design questions</p>
+
+<h2>Objective</h2>
+<p><em>Learning about and implementing large scale distributed system is not easy. I do not want to give the impression that it's something that can be learnt in a month.</em> What this repository aims to achieve is for software engineers and students to get a rough idea of how the thought process of designing a large scale works and how big companies have managed to solve really hard problems.</p>
+
+<h2>Index</h2>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" /> <a href="#start">Starting point</a></li>
+  <li class="task-list-item"><input type="checkbox" /> <a href="#basics">Basics</a></li>
+  <li class="task-list-item"><input type="checkbox" /> <a href="#howtoans">How to answer in interviews</a></li>
+  <li class="task-list-item"><input type="checkbox" /> <a href="#myapproach">Steps how I approach the system design questions in interviews</a></li>
+  <li class="task-list-item"><input type="checkbox" /> <a href="#designques">Common Design questions</a></li>
+  <li class="task-list-item"><input type="checkbox" /> <a href="#architecture">Architecture</a></li>
+  <li class="task-list-item"><input type="checkbox" /> <a href="#blog">Company engineering blog links</a></li>
+  <li class="task-list-item"><input type="checkbox" /> <a href="#tldr">Low on time?</a></li>
+</ul>
+
+<h2><a name="start">Starting point</a></h2>
+<p>For a very broad overview please go through these lectures, really useful:</p>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=-W9F__D3oY4&list=PLmhRNZyYVpDmLpaVQm3mK5PY5KB_4hLjE&index=10">David Malan's CS75 scalability talk</a></li>
+  <li><a href="https://www.youtube.com/watch?v=pjNTgULVVf4&list=PLVi1LmRuKQ0NINQfjKLVen7J2lZFL35wP&index=1">David Huffman's scaling up talk</a></li>
+  <li><a href="http://www.lecloud.net/tagged/scalability">Scalability for dummies</a></li>
+  <li>Designing Data Intensive Applications</li>
+</ul>
+
+<h2><a name="basics">Basics</a></h2>
+<p>Topics you should have a decent idea of before proceeding:</p>
+<ol>
+  <li>Operating system basics: how a file system, virtual memory, paging, instruction execution cycle etc work</li>
+  <li>Networking basics: TCP/IP stack, basics of how internet, HTTP, TCP/IP work</li>
+  <li>Concurrency basics: threads, processes, threading, locks, mutex</li>
+  <li>DB basics: types of DBs (SQL vs NoSQL), hashing and indexing, sharding, caching, master-slave</li>
+  <li>A basic idea of how a basic web architecture is: load balancers, proxy, servers, db servers, caching servers</li>
+  <li>Very basic summary of what the <a href="http://robertgreiner.com/2014/08/cap-theorem-revisited/">CAP theorem</a> is</li>
+</ol>
+
+<h2><a name="howtoans">How to answer in interviews</a></h2>
+<ul>
+  <li><a href="http://www.hiredintech.com/system-design">HiredInTech system design videos</a></li>
+  <li><a href="http://www.flipkart.com/cracking-coding-interview-150-programming-questions-solutions-english-5th/p/itmdz4pvzbhcv6uv">System design in Cracking the Coding Interview</a></li>
+  <li>Mock interviews and practice</li>
+</ul>
+
+<h2><a name="myapproach">Steps how I approach the system design questions in interviews</a></h2>
+<ul>
+  <li>a) <strong>Be absolutely sure you understand the problem being asked</strong>, clarify on the onset rather than assuming anything</li>
+  <li>b) <strong>Use-cases</strong>. This is critical, you MUST know what the system is going to be used for, what is the scale.</li>
+  <li>c) Solve the problem for a <strong>very small set</strong>, say 100 users.</li>
+  <li>d) Write down the various components figured out so far and how they interact.</li>
+  <li>e) As a rule of thumb remember at least these: processing/servers, storage, caching, concurrency, security, load balancing, CDN, monetization.</li>
+  <li>f) <strong>Special cases</strong> for the question asked.</li>
+  <li>g) After I have my components in place, look for minor optimization in various places.</li>
+  <li>h) <a href="http://highscalability.com/blog/2014/5/12/4-architecture-issues-when-scaling-web-applications-bottlene.html">Scaling out or up</a></li>
+  <li>i) Check with the interviewer if there is any other special case to solve.</li>
+</ul>
+
+<h2><a name="designques">Common Design questions</a></h2>
+<ul>
+  <li>Design amazon's frequently viewed product page</li>
+  <li>Design an online poker game for multiplayer</li>
+  <li>Design a <a href="http://www.hiredintech.com/system-design/the-system-design-process/">url compression system</a></li>
+  <li><a href="http://infolab.stanford.edu/~backrub/google.html">Search engine</a></li>
+  <li>Design <a href="https://www.youtube.com/watch?v=PE4gwstWhmc">dropbox's architecture</a></li>
+  <li>Design a <a href="http://highscalability.com/blog/2011/12/6/instagram-architecture-14-million-users-terabytes-of-photos.html">picture sharing website</a></li>
+  <li>Design a <a href="http://www.quora.com/Software-Engineering-Best-Practices/What-are-best-practices-for-building-something-like-a-News-Feed">news feed</a></li>
+  <li>Design a product based on maps</li>
+  <li>Design malloc, free and <a href="http://courses.cs.washington.edu/courses/csep521/07wi/prj/rick.pdf">garbage collection system</a></li>
+  <li>Design a site like <a href="http://www.junglee.com/">junglee.com</a></li>
+  <li>A web application for <a href="http://highscalability.com/blog/2014/2/26/the-whatsapp-architecture-facebook-bought-for-19-billion.html">chatting</a></li>
+  <li>Design a system for <a href="https://neil.fraser.name/writing/sync/">collaborating over a document</a></li>
+  <li>Top 'n' or most frequent items of a running stream</li>
+  <li>Design election commission architecture</li>
+  <li>Design a logging system</li>
+</ul>
+
+<h2><a name="architecture">Architectures</a></h2>
+<ul>
+  <li><a href="http://infolab.stanford.edu/~backrub/google.html">Basics of google search</a></li>
+  <li>Basics of messaging frameworks like Kafka, queuing architectures like RabbitMQ</li>
+  <li>Broad overview and advantages of Redis, MongoDB, Cassandra</li>
+  <li><a href="http://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf">Google file system</a></li>
+  <li><a href="http://highscalability.com/google-architecture">Google architecture</a></li>
+  <li><a href="http://instagram-engineering.tumblr.com/post/13649370142/what-powers-instagram-hundreds-of-instances">Instagram</a> and other image based social networks</li>
+  <li><a href="https://cs.uwaterloo.ca/~brecht/courses/854-Emerging-2014/readings/key-value/fb-memcached-nsdi-2013.pdf">Memcache scaling by Facebook</a></li>
+  <li><a href="https://www.youtube.com/watch?v=z8LU0Cj6BOU">Twitter scaling</a> and Facebook feeds</li>
+  <li><a href="https://cs.uwaterloo.ca/~brecht/courses/854-Emerging-2014/readings/data-store/tao-facebook-distributed-datastore-atc-2013.pdf">Facebook graph API</a></li>
+  <li><a href="https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Beaver.pdf">Facebook haystack needle architecture</a></li>
+  <li><a href="https://www.youtube.com/watch?v=ZW5_eEKEC28">YouTube architecture and optimizations for video</a></li>
+</ul>
+
+<h2><a name="blog">Company engineering blog links</a></h2>
+<ul>
+  <li><a href="http://nerds.airbnb.com/">Airbnb Engineering</a></li>
+  <li><a href="http://bandcamptech.wordpress.com/">Bandcamp Tech</a></li>
+  <li><a href="https://www.simple.com/engineering/">BankSimple Simple Blog</a></li>
+  <li><a href="http://word.bitly.com/">Bitly Engineering Blog</a></li>
+  <li><a href="http://blog.cloudera.com/blog/">Cloudera Developer Blog</a></li>
+  <li><a href="https://tech.dropbox.com/">Dropbox Tech Blog</a></li>
+  <li><a href="http://engineering.quora.com/">Engineering at Quora</a></li>
+  <li><a href="http://codeascraft.com/">Etsy Code as Craft</a></li>
+  <li><a href="https://www.facebook.com/Engineering">Facebook Engineering</a></li>
+  <li><a href="http://code.flickr.net/">Flickr Code</a></li>
+  <li><a href="http://engineering.foursquare.com/">Foursquare Engineering Blog</a></li>
+  <li><a href="http://googleresearch.blogspot.com/">Google Research Blog</a></li>
+  <li><a href="https://engineering.groupon.com/">Groupon Engineering Blog</a></li>
+  <li><a href="http://highscalability.com/">High Scalability</a></li>
+  <li><a href="http://instagram-engineering.tumblr.com/">Instagram Engineering</a></li>
+  <li><a href="http://engineering.linkedin.com/blog">LinkedIn Engineering</a></li>
+  <li><a href="http://tech.oyster.com/">Oyster Tech Blog</a></li>
+  <li><a href="http://engineering.pinterest.com/">Pinterest Engineering Blog</a></li>
+  <li><a href="http://devblog.songkick.com/">Songkick Technology Blog</a></li>
+  <li><a href="https://developers.soundcloud.com/blog/">SoundCloud Backstage Blog</a></li>
+  <li><a href="http://corner.squareup.com/">Square The Corner</a></li>
+  <li><a href="http://www.redditblog.com/">THE REDDIT BLOG</a></li>
+  <li><a href="https://github.com/blog/category/engineering">The GitHub Blog</a></li>
+  <li><a href="http://techblog.netflix.com/">The Netflix Tech Blog</a></li>
+  <li><a href="http://www.twilio.com/engineering">Twilio Engineering Blog</a></li>
+  <li><a href="https://engineering.twitter.com/">Twitter Engineering</a></li>
+  <li><a href="http://engineering.webengage.com/">WebEngage Engineering Blog</a></li>
+  <li><a href="http://eng.yammer.com/blog/">Yammer Engineering</a></li>
+  <li><a href="http://engineeringblog.yelp.com/">Yelp Engineering Blog</a></li>
+  <li><a href="https://smarketshq.com/">Smarkets Blog</a></li>
+</ul>
+
+<h2><a name="tldr">Low on time?</a></h2>
+<p><strong>I would HIGHLY recommend you don't take a shortcut unless you have a week or so for an interview.</strong></p>
+<ul>
+  <li>a) Go through CS75 and Udacity's links given above for scaling systems.</li>
+  <li>b) Go through the engineering blog of the company you are interviewing in.</li>
+  <li>c) See this talk: <a href="http://www.hiredintech.com/system-design/the-system-design-process/">hiredintech.com system design process</a> and develop a process.</li>
+  <li>d) Remember these terms: processing/servers, storage, caching, concurrency, security, load balancing, CDN, monetization.</li>
+</ul>
+
+<p>Best of luck!</p>
+
+<!-- Pendo Agent snippet – replace YOUR_API_KEY with your actual Pendo API key -->
+<script>
+  // TODO: Replace 'YOUR_API_KEY' with your Pendo subscription API key
+  (function(apiKey){
+    (function(p,e,n,d,o){var v,w,x,y,z;o=p[d]=p[d]||{};o._q=o._q||[];
+    v=['initialize','identify','updateOptions','pageLoad','track'];for(w=0,x=v.length;w<x;++w)(function(m){
+    o[m]=o[m]||function(){o._q[m===v[0]?'unshift':'push']([m].concat([].slice.call(arguments,0)));};})(v[w]);
+    y=e.createElement(n);y.async=!0;y.src='https://cdn.pendo.io/agent/static/'+apiKey+'/pendo.js';
+    z=e.getElementsByTagName(n)[0];z.parentNode.insertBefore(y,z);})(window,document,'script','pendo');
+  })('YOUR_API_KEY');
+</script>
+
+<!-- Pendo Track Event instrumentation -->
+<script src="pendo-tracking.js"></script>
+
+</body>
+</html>
